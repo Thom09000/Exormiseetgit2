@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Site vitrine - Cards animées</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: white;
+    }
+
+    header {
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: clamp(2rem, 5vw, 4rem);
+      margin-bottom: 15px;
+    }
+
+    header p {
+      color: #cbd5e1;
+      font-size: 1.1rem;
+      max-width: 700px;
+      margin: auto;
+    }
+
+    .cards-section {
+      padding: 40px 20px 80px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 35px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .card-wrapper {
+      perspective: 1000px;
+    }
+
+    .card {
+      position: relative;
+      height: 390px;
+      border-radius: 22px;
+      padding: 22px;
+      background: linear-gradient(145deg, #f8fafc, #dbeafe);
+      color: #0f172a;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+      transform-style: preserve-3d;
+      transition: transform 0.15s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      box-shadow: 0 35px 80px rgba(0, 0, 0, 0.55);
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        120deg,
+        transparent 20%,
+        rgba(255, 255, 255, 0.65),
+        transparent 80%
+      );
+      transform: translateX(-120%);
+      transition: transform 0.5s ease;
+      pointer-events: none;
+    }
+
+    .card:hover::before {
+      transform: translateX(120%);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transform: translateZ(40px);
+    }
+
+    .card-top h2 {
+      font-size: 1.5rem;
+    }
+
+    .badge {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #2563eb;
+      color: white;
+      font-size: 0.85rem;
+      font-weight: bold;
+    }
+
+    .image-zone {
+      height: 180px;
+      margin: 25px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: translateZ(70px);
+    }
+
+    .image-zone img {
+      width: 160px;
+      filter: drop-shadow(0 20px 18px rgba(0, 0, 0, 0.3));
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover .image-zone img {
+      transform: scale(1.08) translateY(-8px);
+    }
+
+    .card p {
+      color: #334155;
+      line-height: 1.5;
+      transform: translateZ(35px);
+    }
+
+    .stats {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 22px;
+      transform: translateZ(45px);
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.2rem;
+    }
+
+    .stat span {
+      font-size: 0.8rem;
+      color: #64748b;
+    }
+
+    .fire {
+      background: linear-gradient(145deg, #fff7ed, #fed7aa);
+    }
+
+    .grass {
+      background: linear-gradient(145deg, #f0fdf4, #bbf7d0);
+    }
+
+    .electric {
+      background: linear-gradient(145deg, #fefce8, #fde68a);
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #94a3b8;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        height: auto;
+        min-height: 360px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>Mon site vitrine</h1>
+    <p>
+      Une page simple, moderne et responsive avec des cartes animées inspirées
+      des cartes Pokémon.
+    </p>
+  </header>
+  <section class="cards-section">
+
+    <div class="card-wrapper">
+      <div class="card fire">
+        <div class="card-top">
+          <h2>Flamix</h2>
+
+          <span class="badge">Feu</span>
+        </div>
+
+        <div class="image-zone">
+          <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/6.png" alt="Carte feu">
+        </div>
+
+        <p>
+          Une carte puissante, vive et idéale pour présenter une offre dynamique
+          ou un service premium.
+        </p>
+
+        <div class="stats">
+          <div class="stat">
+            <strong>95</strong>
+            <span>Force</span>
+          </div>
+          <div class="stat">
+            <strong>80</strong>
+            <span>Vitesse</span>
+          </div>
+          <div class="stat">
+            <strong>70</strong>
+            <span>Style</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-wrapper">
+      <div class="card grass">
+        <div class="card-top">
+          <h2>Floraz</h2>
+          <span class="badge">Plante</span>
+        </div>
+
+        <div class="image-zone">
+          <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/3.png" alt="Carte plante">
+        </div>
+
+        <p>
+          Une carte équilibrée, parfaite pour mettre en avant une solution fiable,
+          stable et naturelle.
+        </p>
+
+        <div class="stats">
+          <div class="stat">
+            <strong>75</strong>
+            <span>Force</span>
+          </div>
+          <div class="stat">
+            <strong>85</strong>
+            <span>Calme</span>
+          </div>
+          <div class="stat">
+            <strong>90</strong>
+            <span>Impact</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-wrapper">
+      <div class="card electric">
+        <div class="card-top">
+          <h2>Voltix</h2>
+          <span class="badge">Éclair</span>
+        </div>
+
+        <div class="image-zone">
+          <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png" alt="Carte électrique">
+        </div>
+
+        <p>
+          Une carte rapide et lumineuse pour présenter une fonctionnalité forte,
+          moderne et accrocheuse.
+        </p>
+
+        <div class="stats">
+          <div class="stat">
+            <strong>88</strong>
+            <span>Énergie</span>
+          </div>
+          <div class="stat">
+            <strong>96</strong>
+            <span>Vitesse</span>
+          </div>
+          <div class="stat">
+            <strong>82</strong>
+            <span>Design</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <footer>
+    © 2026 - Site vitrine avec cards animées
+  </footer>
+
+  <script>
+    const cards = document.querySelectorAll(".card");
+
+    cards.forEach(card => {
+      card.addEventListener("mousemove", e => {
+        const rect = card.getBoundingClientRect();
+
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+
+        const rotateX = ((y - centerY) / centerY) * -10;
+        const rotateY = ((x - centerX) / centerX) * 10;
+
+        card.style.transform = `
+          rotateX(${rotateX}deg)
+          rotateY(${rotateY}deg)
+          scale(1.04)
+        `;
+      });
+
+      card.addEventListener("mouseleave", () => {
+        card.style.transform = `
+          rotateX(0deg)
+          rotateY(0deg)
+          scale(1)
+        `;
+      });
+    });
+  </script>
+
+</body>
+</html>
